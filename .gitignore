@@ -44,3 +44,7 @@ npm-debug.log*
 # Docker
 *.pid
 *.seed
+
+# Editor settings (don't track personal IDE state)
+.vscode/settings.json
+.claude/

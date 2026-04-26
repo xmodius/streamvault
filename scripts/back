@@ -1,0 +1,41 @@
+#!/bin/bash
+#============================================================
+# StreamVault Command Router
+# Usage: ./scripts/back streamvault backup
+#        ./scripts/back streamvault return
+#============================================================
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+PROJECT_ROOT="$(dirname "$SCRIPT_DIR")"
+
+ACTION="$1"
+TARGET="$2"
+
+case "$ACTION" in
+  streamvault)
+    case "$TARGET" in
+      backup)
+        echo "Running StreamVault backup..."
+        bash "$SCRIPT_DIR/streamvault-backup.sh"
+        ;;
+      return)
+        echo "Running StreamVault restore..."
+        bash "$SCRIPT_DIR/streamvault-restore.sh" "back streamvault return"
+        ;;
+      *)
+        echo "Unknown streamvault action: $TARGET"
+        echo "Usage:"
+        echo "  ./scripts/back streamvault backup   # create backup"
+        echo "  ./scripts/back streamvault return   # restore latest stable backup"
+        exit 1
+        ;;
+    esac
+    ;;
+  *)
+    echo "Unknown action: $ACTION"
+    echo "Usage:"
+    echo "  ./scripts/back streamvault backup   # create backup"
+    echo "  ./scripts/back streamvault return   # restore latest stable backup"
+    exit 1
+    ;;
+esac
