@@ -1,0 +1,32 @@
+.skeletonCard {
+  width: 100%;
+  aspect-ratio: 2 / 3.4;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.skeletonPoster {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  border-radius: var(--radius-md);
+}
+
+.skeletonLabel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0 0.25rem;
+}
+
+.skeletonText {
+  height: 1rem;
+  width: 80%;
+  border-radius: var(--radius-sm);
+}
+
+.skeletonTextSmall {
+  height: 0.8rem;
+  width: 40%;
+  border-radius: var(--radius-sm);
+}

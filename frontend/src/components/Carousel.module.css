@@ -1,0 +1,89 @@
+.section { margin: 3rem 0; }
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.25rem;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--clr-text);
+  letter-spacing: -0.02em;
+}
+
+.headerRight {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.viewAll {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--clr-accent);
+  letter-spacing: 0.02em;
+  transition: gap 0.2s ease;
+}
+.viewAll:hover { gap: 0.45rem; }
+
+.arrows {
+  display: flex;
+  gap: 0.35rem;
+}
+.arrow {
+  width: 34px; height: 34px;
+  border-radius: 50%;
+  background: var(--clr-surface-2);
+  border: 1px solid var(--clr-border);
+  color: var(--clr-text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+.arrow:hover {
+  background: var(--clr-surface-3);
+  border-color: var(--clr-border-hover);
+  color: var(--clr-text);
+}
+
+/* Track */
+.trackWrap { position: relative; }
+
+.track {
+  overflow-x: auto;
+  overflow-y: visible;
+  scrollbar-width: none;
+  padding: 0.75rem 2rem 1.5rem;
+}
+.track::-webkit-scrollbar { display: none; }
+
+.trackInner {
+  display: flex;
+  gap: 1rem;
+  width: max-content;
+}
+
+/* Fade edges */
+.fadeLeft, .fadeRight {
+  position: absolute;
+  top: 0; bottom: 0;
+  width: 60px;
+  pointer-events: none;
+  z-index: 2;
+}
+.fadeLeft {
+  left: 0;
+  background: linear-gradient(to right, var(--clr-bg), transparent);
+}
+.fadeRight {
+  right: 0;
+  background: linear-gradient(to left, var(--clr-bg), transparent);
+}

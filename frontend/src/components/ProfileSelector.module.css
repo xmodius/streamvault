@@ -1,0 +1,118 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: #141414;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.content {
+  text-align: center;
+  max-width: 800px;
+  width: 100%;
+  padding: 2rem;
+}
+
+.title {
+  color: #fff;
+  font-size: 2.5rem;
+  font-weight: 500;
+  margin-bottom: 2rem;
+}
+
+.profileList {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2rem;
+  margin-bottom: 3rem;
+}
+
+.profileCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.profileCard:hover .avatarWrap {
+  border-color: #fff;
+}
+
+.profileCard:hover .name {
+  color: #fff;
+}
+
+.avatarWrap {
+  width: 120px;
+  height: 120px;
+  border-radius: 8px;
+  border: 3px solid transparent;
+  overflow: hidden;
+  margin-bottom: 0.75rem;
+  transition: border-color 0.2s;
+  background: #333;
+}
+
+@media (min-width: 768px) {
+  .avatarWrap {
+    width: 150px;
+    height: 150px;
+  }
+}
+
+.avatar {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.avatarInitial {
+  font-size: 3rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.addAvatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #808080;
+}
+
+.profileCard:hover .addAvatar {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.name {
+  color: #808080;
+  font-size: 1.1rem;
+  transition: color 0.2s;
+}
+
+.manageBtn {
+  background: transparent;
+  border: 1px solid #808080;
+  color: #808080;
+  text-transform: uppercase;
+  padding: 0.5rem 1.5rem;
+  font-size: 1.1rem;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.manageBtn:hover {
+  border-color: #fff;
+  color: #fff;
+}

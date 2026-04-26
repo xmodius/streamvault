@@ -1,0 +1,192 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  text-decoration: none;
+  flex-shrink: 0;
+  width: 260px;
+  transition: transform 0.3s cubic-bezier(0.4,0,0.2,1);
+}
+.card:hover { transform: translateY(-4px); }
+.card:hover .overlay { opacity: 1; }
+
+/* Poster */
+.poster {
+  position: relative;
+  width: 100%;
+  height: 390px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--clr-surface-2);
+  box-shadow: var(--shadow-card);
+}
+
+.rank {
+  position: absolute;
+  top: 0.5rem; left: 0.6rem;
+  z-index: 3;
+  font-family: var(--font-display);
+  font-size: 2.2rem;
+  font-weight: 900;
+  color: rgba(255,255,255,0.12);
+  line-height: 1;
+  -webkit-text-stroke: 1px rgba(255,255,255,0.25);
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.fallback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--clr-surface-3);
+}
+
+/* Overlay */
+.overlayInfo {
+  margin-top: auto;
+  z-index: 2;
+}
+
+.progressWrap {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.2);
+  z-index: 3;
+}
+
+.progressBar {
+  height: 100%;
+  background: #e50914; /* Netflix red for visibility */
+  border-radius: 0 2px 2px 0;
+}
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.5) 55%, rgba(0,0,0,0.15) 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem;
+  opacity: 0;
+  transition: opacity 0.28s ease;
+}
+
+.playBtn {
+  width: 48px; height: 48px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.15);
+  border: 2px solid rgba(255,255,255,0.6);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+  margin-top: 40%;
+}
+.playBtn:hover {
+  background: var(--clr-accent);
+  border-color: var(--clr-accent);
+  transform: scale(1.1);
+  box-shadow: 0 0 20px rgba(108,99,255,0.6);
+}
+
+.overlayInfo { width: 100%; }
+.overlayMeta {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 0.3rem;
+}
+.ratingBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #fbbf24;
+}
+.year {
+  font-size: 0.72rem;
+  color: var(--clr-text-muted);
+  font-weight: 500;
+}
+.seasons {
+  display: block;
+  font-size: 0.72rem;
+  color: var(--clr-text-muted);
+  margin-bottom: 0.35rem;
+}
+.genrePills { display: flex; gap: 0.3rem; flex-wrap: wrap; }
+.genrePill {
+  font-size: 0.65rem;
+  padding: 0.1rem 0.45rem;
+  border-radius: 99px;
+  background: rgba(255,255,255,0.1);
+  color: rgba(255,255,255,0.7);
+  font-weight: 500;
+}
+
+.overlayActions {
+  display: flex;
+  gap: 0.4rem;
+  width: 100%;
+  justify-content: flex-end;
+  margin-top: 0.3rem;
+}
+.actionBtn {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.2);
+  color: rgba(255,255,255,0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+.actionBtn:hover {
+  background: rgba(255,255,255,0.25);
+  color: #fff;
+}
+
+/* Type pill */
+.typePill {
+  position: absolute;
+  top: 0.55rem; right: 0.55rem;
+  z-index: 3;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.18rem 0.5rem;
+  border-radius: 99px;
+}
+.typeMovie { background: rgba(108,99,255,0.25); color: #a78bfa; border: 1px solid rgba(108,99,255,0.4); }
+.typeSeries { background: rgba(56,189,248,0.2); color: #38bdf8; border: 1px solid rgba(56,189,248,0.35); }
+
+/* Label */
+.label { padding: 0 0.1rem; }
+.cardTitle {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--clr-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.3;
+}
+.cardYear {
+  font-size: 0.75rem;
+  color: var(--clr-text-muted);
+  margin-top: 0.1rem;
+}

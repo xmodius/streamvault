@@ -1,0 +1,175 @@
+.hero {
+  position: relative;
+  height: 100svh;
+  min-height: 600px;
+  max-height: 900px;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+}
+
+/* ── Backdrop ─────────────────────────────────────────────── */
+.backdrop { position: absolute; inset: 0; }
+
+.backdropSlide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+  transform: scale(1.04);
+  animation: none;
+}
+.backdropActive {
+  opacity: 1;
+  transform: scale(1);
+  transition: opacity 1.2s ease, transform 8s ease;
+}
+
+.gradientBottom {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    var(--clr-bg) 0%,
+    rgba(8,11,17,0.7) 35%,
+    rgba(8,11,17,0.1) 65%,
+    transparent 100%
+  );
+}
+.gradientLeft {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, rgba(8,11,17,0.85) 0%, transparent 55%);
+}
+.gradientTop {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 120px;
+  background: linear-gradient(to bottom, rgba(8,11,17,0.6) 0%, transparent 100%);
+}
+
+/* ── Content ──────────────────────────────────────────────── */
+.content {
+  position: relative;
+  z-index: 2;
+  padding-bottom: 7rem;
+  width: 100%;
+}
+
+.meta {
+  max-width: 580px;
+}
+
+.badges {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+
+.duration {
+  font-size: 0.8rem;
+  color: var(--clr-text-muted);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+.sep {
+  font-size: 0.6rem;
+  color: var(--clr-text-faint);
+  opacity: 0.6;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 6vw, 4rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: #fff;
+  margin-bottom: 0.75rem;
+  text-shadow: 0 2px 24px rgba(0,0,0,0.5);
+}
+
+.genres {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+.genre {
+  font-size: 0.78rem;
+  color: var(--clr-text-muted);
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.genre + .genre::before {
+  content: '·';
+  margin-right: 0.5rem;
+  color: var(--clr-text-faint);
+}
+
+.description {
+  font-size: 1rem;
+  color: rgba(232,234,242,0.8);
+  line-height: 1.7;
+  margin-bottom: 2rem;
+  max-width: 480px;
+}
+
+.ctas {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+/* ── Indicators ───────────────────────────────────────────── */
+.indicators {
+  position: absolute;
+  bottom: 2.5rem;
+  right: 2rem;
+  z-index: 5;
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+.dot {
+  width: 6px; height: 6px;
+  border-radius: 99px;
+  background: rgba(255,255,255,0.3);
+  transition: all 0.35s ease;
+}
+.dotActive {
+  width: 28px;
+  background: var(--clr-accent);
+  box-shadow: 0 0 10px rgba(108,99,255,0.6);
+}
+
+/* ── Progress bar ─────────────────────────────────────────── */
+.progressTrack {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 2px;
+  background: rgba(255,255,255,0.08);
+  z-index: 5;
+}
+
+@keyframes progress {
+  from { width: 0%; }
+  to   { width: 100%; }
+}
+
+.progressBar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--clr-accent), #38bdf8);
+  animation: progress linear forwards;
+  box-shadow: 0 0 8px rgba(108,99,255,0.6);
+}
+
+/* ── Responsive ───────────────────────────────────────────── */
+@media (max-width: 640px) {
+  .content { padding-bottom: 5.5rem; }
+  .description { display: none; }
+  .meta { max-width: 100%; }
+}

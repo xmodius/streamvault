@@ -1,0 +1,24 @@
+[
+  {
+    "id": 1,
+    "title": "Inception",
+    "description": "A thief who steals corporate secrets through the use of dream-sharing technology.",
+    "release_year": 2010,
+    "rating": "8.8",
+    "poster_url": "https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&q=80&w=800",
+    "video_url": "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8",
+    "genres": [{ "id": 1, "name": "Action" }, { "id": 2, "name": "Sci-Fi" }],
+    "duration_min": 148
+  },
+  {
+    "id": 101,
+    "title": "Stranger Things",
+    "description": "When a young boy vanishes, a small town uncovers a mystery involving secret experiments.",
+    "release_year": 2016,
+    "rating": "8.7",
+    "poster_url": "https://images.unsplash.com/photo-1626814026160-2237a95fc5a0?auto=format&fit=crop&q=80&w=800",
+    "video_url": "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8",
+    "genres": [{ "id": 3, "name": "Drama" }, { "id": 4, "name": "Fantasy" }],
+    "seasons": 4
+  }
+]

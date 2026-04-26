@@ -1,0 +1,45 @@
+.wrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.shimmer {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  background: linear-gradient(90deg, #1e293b 25%, #334155 50%, #1e293b 75%);
+  background-size: 200% 100%;
+  border-radius: inherit;
+  animation: shimmer 1.5s infinite;
+}
+
+.imageLoading {
+  opacity: 0;
+  transition: opacity 0.3s ease-in-out;
+}
+
+.imageLoaded {
+  opacity: 1;
+  transition: opacity 0.3s ease-in-out;
+}
+
+.fallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: linear-gradient(135deg, #1a1a2e, #16213e);
+}
+
+.fallbackFill {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+@keyframes shimmer {
+  from { background-position: -200% 0; }
+  to   { background-position:  200% 0; }
+}

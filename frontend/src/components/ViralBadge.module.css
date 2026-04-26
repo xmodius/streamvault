@@ -1,0 +1,41 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  border-radius: 999px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.md {
+  font-size: 0.7rem;
+  padding: 0.2rem 0.55rem;
+}
+.sm {
+  font-size: 0.6rem;
+  padding: 0.15rem 0.4rem;
+}
+
+.score {
+  opacity: 0.75;
+  font-size: 0.85em;
+}
+
+.viral {
+  background: linear-gradient(135deg, #ef4444, #f97316);
+  color: #fff;
+  box-shadow: 0 0 10px rgba(239, 68, 68, 0.4);
+}
+
+.trending {
+  background: linear-gradient(135deg, #8b5cf6, #6366f1);
+  color: #fff;
+  box-shadow: 0 0 8px rgba(99, 102, 241, 0.35);
+}
+
+.rising {
+  background: linear-gradient(135deg, #0ea5e9, #06b6d4);
+  color: #fff;
+}

@@ -1,0 +1,143 @@
+version: '3.8'
+
+services:
+  # ----------------------------------------------------
+  # PostgreSQL Database
+  # ----------------------------------------------------
+  db:
+    image: postgres:15-alpine
+    container_name: streamvault_db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: streaming_db
+    ports:
+      - "5432:5432"
+    volumes:
+      # Persist database data
+      - postgres_data:/var/lib/postgresql/data
+      # Automatically run our schema script on initial startup
+      - ./db/schema.sql:/docker-entrypoint-initdb.d/init.sql
+    restart: unless-stopped
+
+  # ----------------------------------------------------
+  # pgAdmin (Database GUI)
+  # ----------------------------------------------------
+  pgadmin:
+    image: dpage/pgadmin4
+    container_name: streamvault_pgadmin
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@streamvault.com
+      PGADMIN_DEFAULT_PASSWORD: admin
+    ports:
+      - "5050:80"
+    depends_on:
+      - db
+    restart: unless-stopped
+
+  # ----------------------------------------------------
+  # Redis (For Background Job Queue)
+  # ----------------------------------------------------
+  redis:
+    image: redis:7-alpine
+    container_name: streamvault_redis
+    ports:
+      - "6379:6379"
+    restart: unless-stopped
+
+  # ----------------------------------------------------
+  # Node.js Backend API
+  # ----------------------------------------------------
+  backend:
+    image: node:22-alpine
+    container_name: streamvault_backend
+    working_dir: /app
+    # Mount the local backend folder so nodemon detects changes instantly
+    volumes:
+      - ./backend:/app
+      # Prevent local node_modules from overwriting container node_modules
+      - /app/node_modules
+    environment:
+      - PORT=4000
+      # Note: Host is 'db' instead of 'localhost' because they share the Docker network
+      - DATABASE_URL=postgresql://postgres:postgres@db:5432/streaming_db
+      - JWT_SECRET=super_secret_dev_key_do_not_use_in_prod
+      - REDIS_URL=redis://redis:6379
+      - RECOMMENDATION_SERVICE_URL=http://recommendation:8000/api/recommendations
+    ports:
+      - "4000:4000"
+    # Install dependencies on boot, then start dev server
+    command: sh -c "npm install && npm run dev"
+    depends_on:
+      - db
+      - redis
+    restart: unless-stopped
+
+  # ----------------------------------------------------
+  # Python Recommendation Service
+  # ----------------------------------------------------
+  recommendation:
+    image: python:3.12-slim
+    container_name: streamvault_recommendation
+    working_dir: /app
+    volumes:
+      - ./recommendation-service:/app
+    ports:
+      - "8000:8000"
+    command: sh -c "pip install --no-cache-dir fastapi uvicorn scikit-learn pandas numpy httpx && python -m uvicorn app:app --host 0.0.0.0 --port 8000"
+    restart: unless-stopped
+
+  # ----------------------------------------------------
+  # Next.js Frontend
+  # ----------------------------------------------------
+  frontend:
+    image: node:22-alpine
+    container_name: streamvault_frontend
+    working_dir: /app
+    # Mount the local frontend folder for instant hot-reloading
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    environment:
+      - WATCHPACK_POLLING=true # Helps hot-reload work reliably inside Docker
+    ports:
+      - "3000:3000"
+    command: sh -c "npm install && npm run dev"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+  # ----------------------------------------------------
+  # Admin Panel (Vite + React Admin)
+  # ----------------------------------------------------
+  admin:
+    image: node:22-alpine
+    container_name: streamvault_admin
+    working_dir: /app
+    volumes:
+      - ./admin:/app
+      - /app/node_modules
+    ports:
+      - "5173:5173"
+    command: sh -c "npm install && npm run dev -- --host 0.0.0.0"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+  # ----------------------------------------------------
+  # Nginx (Reverse Proxy & Edge Cache)
+  # ----------------------------------------------------
+  nginx:
+    image: nginx:alpine
+    container_name: streamvault_nginx
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      - backend
+      - frontend
+    restart: unless-stopped
+
+volumes:
+  postgres_data:

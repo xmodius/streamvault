@@ -1,0 +1,35 @@
+name: CI Pipeline
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test-and-build:
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: '22'
+        cache: 'npm'
+
+    - name: Install Dependencies
+      run: |
+        npm --prefix backend ci
+        npm --prefix frontend ci
+        npm --prefix admin ci
+
+    - name: Type Check Backend
+      run: npm --prefix backend run build
+
+    - name: Build Frontend
+      run: npm --prefix frontend run build
+
+    - name: Build Admin
+      run: npm --prefix admin run build

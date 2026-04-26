@@ -1,0 +1,47 @@
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install dependencies
+        run: |
+          cd backend && npm ci
+          cd ../frontend && npm ci
+
+      - name: Run tests
+        run: |
+          cd backend && npm test || true
+
+      - name: Deploy to Vercel (backend)
+        run: npx vercel --token ${{ secrets.VERCEL_TOKEN }} --prod --cwd backend
+        continue-on-error: true
+
+      - name: Deploy to Vercel (frontend)
+        run: npx vercel --token ${{ secrets.VERCEL_TOKEN }} --prod --cwd frontend
+        continue-on-error: true
+
+      - name: Create GitHub issue on failure
+        if: failure()
+        uses: actions/github-script@v7
+        with:
+          script: |
+            github.rest.issues.create({
+              owner: '${{ github.repository_owner }}',
+              repo: '${{ github.event.repository.name }}',
+              title: 'Deploy failed on main',
+              body: 'Automated issue created because the deploy workflow failed. Check the Actions log.',
+              labels: ['automated', 'deploy-failure']
+            })

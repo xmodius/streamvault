@@ -1,0 +1,141 @@
+.page {
+  padding-top: calc(var(--nav-h) + 3rem);
+  min-height: 100svh;
+  padding-bottom: 5rem;
+}
+
+/* Header */
+.header { margin-bottom: 2rem; }
+.title {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--clr-text);
+  margin-bottom: 0.3rem;
+}
+.subtitle { font-size: 0.9rem; color: var(--clr-text-muted); }
+
+/* Filters bar */
+.filters {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.25rem;
+}
+
+/* Search */
+.searchWrap {
+  position: relative;
+  flex: 1;
+  min-width: 200px;
+  max-width: 360px;
+}
+.searchIcon {
+  position: absolute;
+  left: 0.9rem;
+  top: 50%; transform: translateY(-50%);
+  color: var(--clr-text-muted);
+  pointer-events: none;
+}
+.searchInput {
+  width: 100%;
+  padding: 0.65rem 1rem 0.65rem 2.5rem;
+  background: var(--clr-surface-2);
+  border: 1px solid var(--clr-border);
+  border-radius: 99px;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  color: var(--clr-text);
+  outline: none;
+  transition: border-color 0.2s;
+}
+.searchInput:focus { border-color: var(--clr-accent); }
+.searchInput::placeholder { color: var(--clr-text-muted); }
+
+/* Tabs */
+.tabs {
+  display: flex;
+  background: var(--clr-surface-2);
+  border: 1px solid var(--clr-border);
+  border-radius: 99px;
+  padding: 3px;
+  gap: 3px;
+}
+.tab {
+  padding: 0.45rem 1.1rem;
+  border-radius: 99px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--clr-text-muted);
+  transition: all 0.2s ease;
+}
+.tabActive {
+  background: var(--clr-accent);
+  color: #fff;
+  box-shadow: 0 2px 12px rgba(108,99,255,0.4);
+}
+
+/* Select */
+.select {
+  padding: 0.65rem 1.1rem;
+  background: var(--clr-surface-2);
+  border: 1px solid var(--clr-border);
+  border-radius: 99px;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  color: var(--clr-text);
+  outline: none;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+.select:focus { border-color: var(--clr-accent); }
+
+/* Genre row */
+.genreRow {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 2.5rem;
+}
+.gPill {
+  padding: 0.35rem 0.9rem;
+  border-radius: 99px;
+  background: var(--clr-surface-2);
+  border: 1px solid var(--clr-border);
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--clr-text-muted);
+  transition: all 0.2s ease;
+}
+.gPill:hover {
+  border-color: var(--clr-border-hover);
+  color: var(--clr-text);
+}
+.gPillActive {
+  background: rgba(108,99,255,0.15);
+  border-color: rgba(108,99,255,0.4);
+  color: #a78bfa;
+}
+
+/* Grid */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 1.5rem 1rem;
+}
+.grid > * { width: 100% !important; }
+
+/* Empty state */
+.empty {
+  grid-column: 1/-1;
+  padding: 6rem 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: var(--clr-text-muted);
+  font-size: 1rem;
+}

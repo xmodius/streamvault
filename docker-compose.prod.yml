@@ -1,0 +1,130 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:15-alpine
+    container_name: streamvault_db
+    environment:
+      POSTGRES_USER: ${DB_USER:-postgres}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-super_secure_db_password}
+      POSTGRES_DB: ${DB_NAME:-streaming_db}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    restart: always
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "20m"
+        max-file: "3"
+
+  redis:
+    image: redis:7-alpine
+    container_name: streamvault_redis
+    restart: always
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: streamvault_backend
+    environment:
+      - PORT=4000
+      - DATABASE_URL=postgresql://${DB_USER:-postgres}:${DB_PASSWORD:-super_secure_db_password}@db:5432/${DB_NAME:-streaming_db}
+      - JWT_SECRET=${JWT_SECRET:-must_change_in_production}
+      - REDIS_URL=redis://redis:6379
+      - RECOMMENDATION_SERVICE_URL=http://recommendation:8000/api/recommendations
+      - NODE_ENV=production
+    depends_on:
+      - db
+      - redis
+    restart: always
+    volumes:
+      - ./backend/uploads:/app/uploads
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "50m"
+        max-file: "3"
+
+  recommendation:
+    build:
+      context: ./recommendation-service
+      dockerfile: Dockerfile
+    container_name: streamvault_recommendation
+    restart: always
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "20m"
+        max-file: "3"
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: streamvault_frontend
+    environment:
+      - NODE_ENV=production
+    depends_on:
+      - backend
+    restart: always
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "20m"
+        max-file: "3"
+
+  admin:
+    build:
+      context: ./admin
+      dockerfile: Dockerfile
+    container_name: streamvault_admin
+    restart: always
+
+  nginx:
+    build:
+      context: ./nginx
+      dockerfile: Dockerfile
+    container_name: streamvault_nginx
+    ports:
+      - "80:80"
+      - "443:443"
+    depends_on:
+      - frontend
+      - backend
+      - admin
+    restart: always
+    volumes:
+      - ./certbot/conf:/etc/letsencrypt
+      - ./certbot/www:/var/www/certbot
+
+  certbot:
+    image: certbot/certbot
+    container_name: certbot
+    volumes:
+      - ./certbot/conf:/etc/letsencrypt
+      - ./certbot/www:/var/www/certbot
+    entrypoint: "/bin/sh -c 'trap exit TERM; while :; do certbot renew; sleep 12h & wait $${!}; done;'"
+
+  db_backup:
+    image: postgres:15-alpine
+    container_name: streamvault_db_backup
+    environment:
+      POSTGRES_USER: ${DB_USER:-postgres}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-super_secure_db_password}
+      POSTGRES_DB: ${DB_NAME:-streaming_db}
+    volumes:
+      - ./backups:/backups
+      - ./scripts/backup-db.sh:/backup-db.sh
+    depends_on:
+      - db
+    entrypoint: /bin/sh
+    command: -c 'echo "0 3 * * * /backup-db.sh" > /etc/crontabs/root && crond -f'
+
+volumes:
+  postgres_data:
